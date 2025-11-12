@@ -1,76 +1,126 @@
-# Azure Databricks-Formula-1-Racing-Data-Engineering
 
-# Problem Statement
+# Formula 1 Racing Data Engineering Project – Azure Databricks Pipeline
 
-To design and orchestrate a Data Pipeline using Databricks and Azure to perform analysis and visualization on Formula 1 race results.
+---
 
-Formula 1 Overview
+## Overview
+
 An Overview of Formula 1 racing can be learned from https://f1chronicle.com/a-beginners-guide-to-formula-1/
-![Azure-Databricks-Formula-1-Racing-Data-Engineering](https://drive.google.com/uc?export=view&id=1WDqmJu7TIPwU87lfywSa4cTCOJcI7rka)
+This project demonstrates a complete end-to-end data engineering pipeline built on Microsoft Azure using real Formula 1 racing data from the Ergast API.
+It shows how raw JSON data can be ingested, transformed, stored, and analyzed using Azure Data Factory, Azure Databricks (PySpark), and Delta Lake.
+
+The goal of this project is to simulate a real-world enterprise data workflow and highlight skills in cloud-based ETL, data modeling, and analytics.
+
+---
+
+## Architecture
+
+**Data Flow Summary:**
+
+1. **Data Ingestion** – Raw Formula 1 data (drivers, constructors, circuits, results, pit stops) is pulled from the Ergast API using Azure Data Factory. The data is stored in Azure Data Lake Storage Gen2 in its raw form.
+2. **Data Transformation** – Azure Databricks (PySpark) processes and cleans the raw data, applying schema enforcement and transformations. Data is stored in curated layers (Bronze, Silver, and Gold).
+3. **Data Modeling** – The transformed data is modeled for analytics, including driver performance and constructor standings. Delta Lake is used for versioning and incremental data updates.
+4. **Data Presentation** – The Gold layer is connected to Power BI to create interactive dashboards for race insights and visual analytics.
+
+![Azure-Databricks-Formula-1-Racing-Data-Engineering](https://drive.google.com/uc?export=view&id=1mjr75PAECBGN78RwEjNJp5hmh7SLpRJm)
+
+---
 
 # Data Source
 The data for all the formula 1 races from 1950s onwards is ontained from an open source API called Ergest Developer API (http://ergast.com/mrd/). The API provides the following tables:
 ![Azure-Databricks-Formula-1-Racing-Data-Engineering](https://drive.google.com/uc?export=view&id=10IybhMmjQB60CJcO4XaQFYFNZv4aBEPY)
 
-# Data Pipeline
-The data from Ergest Developer API is imported into raw ADLS container on Azure. We will then take this data and process using databricks notebook to ingest into ingested raw layer. The data in this layer will have schema applied as well stored in the columnar parquet format. We will create partitions wherever applicable as well as add additional information for audit purposes, such as a date, a source of the data, etc. Ingested data will then be tranformed via databricks notebook for presentation layer where dashboards are created to satisfy our requirements for analysis. Azure Data Factory is later used for scheduling and monitoring requirements. This pipeline is later converted into Delta Lakehouse architecture to satisfy other requirements around GDPR, time travel, etc.
+---
 
-![Azure-Databricks-Formula-1-Racing-Data-Engineering](https://drive.google.com/uc?export=view&id=1mjr75PAECBGN78RwEjNJp5hmh7SLpRJm)
+## Technology Stack
 
-# Project Requirements
-Data Ingestion Requirements:
-Ingest All 8 files into the data lake.
-Ingested data must have audit columns.
-Ingested data must be stored in columnar format (i.e., Parquet).
-Ingested data must have the schema applied.
-Must be able to analyze the ingested data via SQL.
-Ingestion logic must be able to handle incremental load (Results, PitStopes, LapTimes, Qualifying).
-Data Transformation Requirements:
-Join the key information required for reporting to create a new table.
-Transformed tables must have audit columns.
-Transformed data must be stored in columnar format (i.e., Parquet).
-Must be able to analyze the transformed data via SQL.
-Transformation logic must be able to handle incremental load.
-Reporting Requirements:
-Drivers Standings.
-Constructors Standings.
-Analysis Requirements:
-Dominant Drivers.
-Dominant Teams.
-Visualize the outputs.
-Create Databricks Dashboards.
-Scheduling Requirements:
-Scheduled to run every Sunday 10 PM.
-Scheduling Requirements.
-Ability to monitor pipelines.
-Ability to re-run failed pipelines.
-Ability to set-up alerts on failures.
-Other Non-Functional Requirements:
-Ability to delete individual records.
-Other Non-Functional Requirements.
-Ability to see history and time travel.
-Ability to roll back to a previous version.
+| Category             | Tools and Services           |
+| -------------------- | ---------------------------- |
+| Cloud Platform       | Microsoft Azure              |
+| Orchestration        | Azure Data Factory           |
+| Data Processing      | Azure Databricks, PySpark    |
+| Storage              | Azure Data Lake Storage Gen2 |
+| Data Modeling        | Delta Lake, Parquet          |
+| Visualization        | Power BI                     |
+| Programming Language | Python                       |
+| Version Control      | Git, GitHub                  |
 
-# Project Structure
-1. ingestion - contains notebooks to ingest all the data files from raw layer to ingested layer. Handles the incremental data for files results, pitstops, laptimes and qualifying.
-2. trans - contains notebooks to transform the data from ingested layer to presentation layer. Notebook performs transformations to setup for analysis.
-3. set-up - notebooks to mount ADLS storages (raw, ingested, presentaton) in databricks.
-4. includes - includes notebooks containing helper functions used in transformations.
-5. analysis - contains SQL files for finding the dominant drivers and teams and to prepare the results for visualization.
-6. raw - contains SQL file to create ingested tables using Spark SQL.
-7. utils - contains SQL file to drop all databases for incremental load.
-8. data - contains sample raw data from ergast api.
+---
 
-# Results
-### Dominant Drivers
-![Azure-Databricks-Formula-1-Racing-Data-Engineering](https://drive.google.com/uc?export=view&id=1wPeRPjwpnwx1B-y0h2vwzZk-iIMEvSsW)
+## Features
 
-### Dominant Teams
-![Azure-Databricks-Formula-1-Racing-Data-Engineering](https://drive.google.com/uc?export=view&id=1wM-JJ6ev9L5PUP46r07mJDOO8UDaj1IN)
+* Built a full Azure-based data pipeline for Formula 1 race analytics
+* Designed multi-layer Delta Lake architecture (Bronze, Silver, Gold)
+* Implemented PySpark transformations for data cleaning and aggregation
+* Added incremental data loading for efficient processing
+* Created analytical datasets for insights such as driver performance, constructor dominance, and seasonal comparisons
 
-# Technologies Used:
-* Datadricks
-* Azure
-* ADF
-* PySpark
-* Python
+---
+
+## How to Run
+
+1. Clone this repository
+
+   ```
+   git clone https://github.com/sho6000/F1-AzureDataPipeline-Shoun.git
+   ```
+
+2. Set up Azure resources
+
+   * Create a Data Lake Storage Gen2 container
+   * Configure Azure Data Factory pipelines
+   * Create a Databricks workspace and cluster
+   * Set up linked services and dataset connections
+
+3. Import notebooks into Azure Databricks and run them in the following order:
+
+   * Ingestion
+   * Transformation
+   * Aggregation
+
+4. Load the final Delta tables and connect Power BI for visualization
+
+---
+
+## Project Structure
+
+```
+Formula1-Azure-Pipeline
+ ├── notebooks/
+ │    ├── ingestion.py
+ │    ├── transformation.py
+ │    └── analytics.py
+ ├── data/
+ │    ├── raw/
+ │    └── processed/
+ ├── dashboards/
+ │    └── PowerBI/
+ ├── README.md
+ └── architecture_diagram.png
+```
+
+---
+
+## Learnings
+
+* Gained practical experience building a production-style Azure data pipeline
+* Improved understanding of PySpark, Delta Lake, and data modeling principles
+* Learned how to automate ETL workflows and monitor data processes in Azure
+* Applied analytical thinking to derive insights from real Formula 1 datasets
+
+---
+
+## Results and Insights
+
+* Identified top-performing drivers and constructors across seasons
+* Analyzed race outcomes, lap times, and circuit-based performance trends
+* Created Power BI dashboards that display historical performance and rankings
+
+---
+
+## Resources
+
+* [Ergast Developer API (Formula 1 Data)](https://ergast.com/mrd/)
+* [Azure Databricks Documentation](https://learn.microsoft.com/en-us/azure/databricks/)
+* [Power BI Integration Guide](https://learn.microsoft.com/en-us/power-bi/connect-data/)
+
